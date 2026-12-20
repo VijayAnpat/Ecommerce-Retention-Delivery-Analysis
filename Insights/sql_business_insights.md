@@ -271,7 +271,7 @@ The analysis modeled hypothetical reductions in the late-delivery rate among ord
 
 Under the strong scenario, reducing the targeted group's late-delivery rate to 15% would correspond to approximately **415 fewer late orders** across the historical eligible population.
 
-This represents an estimated **0.44 percentage-point reduction** in the late-delivery rate across all 97,105 eligible orders, assuming other groups remain unchanged.
+This represents an estimated **0.44 percentage-point reduction** in the late-delivery rate across all 95,105 eligible orders, assuming other groups remain unchanged.
 
 These calculations are hypothetical scenarios, not verified operational improvements or financial savings.
 

@@ -306,6 +306,86 @@ Created a 10-slide executive presentation summarizing the project's business per
 8. Business Recommendations
 9. Management Decisions and Next Steps
 
+## How to Run This Project
+
+### Prerequisites
+
+- Python 3.13 or a compatible version
+- PostgreSQL
+- Jupyter Notebook or VS Code with Jupyter support
+- Power BI Desktop (for viewing the interactive dashboard)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/VijayAnpat/Ecommerce-Retention-Delivery-Analysis.git
+cd Ecommerce-Retention-Delivery-Analysis
+```
+
+### 2. Set Up the Python Environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Download the Dataset
+
+Download the Olist Brazilian E-Commerce Public Dataset:
+
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+Create the required data directories:
+
+```bash
+mkdir -p Data/Raw Data/Cleaned
+```
+
+Extract the nine CSV files into `Data/Raw/`.
+
+### 4. Run Python Notebooks
+
+Launch Jupyter:
+
+```bash
+cd Python
+jupyter lab
+```
+
+Execute the notebooks in the following order:
+
+1. `01_data_profiling.ipynb`
+2. `02_data_cleaning.ipynb`
+3. `03_exploratory_data_analysis.ipynb`
+4. `04_statistical_analysis.ipynb`
+
+The cleaning notebook prepares datasets for subsequent
+analysis and database loading.
+
+### 5. Set Up PostgreSQL
+
+Create a PostgreSQL database named `olist_ecommerce`.
+
+Run the SQL scripts in the appropriate order:
+
+1. Create the database tables.
+2. Import the cleaned CSV datasets.
+3. Apply relationship constraints.
+4. Run data validation queries.
+5. Execute the business analysis queries.
+
+Refer to `SQL/README.md` for database setup details.
+
+### 6. Explore the Results
+
+- **Power BI:** Open `PowerBI/Olist_Ecommerce_Analysis.pbix`.
+- **Business Insights:** Review the `Insights/` directory.
+- **Executive Presentation:** Review the `Presentation/` directory.
+
+**Note:** Raw and cleaned datasets are excluded from
+GitHub and must be prepared locally.
+
 ## Project Structure
 
 ```text
@@ -314,7 +394,7 @@ Ecommerce-Retention-Delivery-Analysis/
 │   ├── 01_data_profiling.ipynb
 │   ├── 02_data_cleaning.ipynb
 │   ├── 03_exploratory_analysis.ipynb
-│   └── 04_statistical_analysis.ipynb
+│   └── 04_statistical_data_analysis.ipynb
 ├── SQL/
 │   └── [Database scripts and business analysis queries]
 ├── Insights/

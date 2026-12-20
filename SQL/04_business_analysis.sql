@@ -321,58 +321,6 @@ GROUP BY EXTRACT(
         FROM first_purchase_date
     )
 ORDER BY cohort_year;
--- Calculate 90-day repeat purchase rate by cohort year
-WITH CustomerOrders AS (
-    SELECT c.customer_unique_id,
-        o.order_id,
-        o.order_purchase_timestamp,
-        ROW_NUMBER() OVER (
-            PARTITION BY c.customer_unique_id
-            ORDER BY o.order_purchase_timestamp,
-                o.order_id
-        ) AS order_rank
-    FROM orders o
-        JOIN customers c ON o.customer_id = c.customer_id
-    WHERE o.order_status = 'delivered'
-),
-FirstAndSecondOrders AS (
-    SELECT customer_unique_id,
-        MAX(order_purchase_timestamp) FILTER (
-            WHERE order_rank = 1
-        ) AS first_purchase_date,
-        MAX(order_purchase_timestamp) FILTER (
-            WHERE order_rank = 2
-        ) AS second_purchase_date
-    FROM CustomerOrders
-    GROUP BY customer_unique_id
-)
-SELECT EXTRACT(
-        YEAR
-        FROM first_purchase_date
-    )::INTEGER AS cohort_year,
-    COUNT(*) AS eligible_customers,
-    COUNT(*) FILTER (
-        WHERE second_purchase_date > first_purchase_date
-            AND second_purchase_date <= first_purchase_date + INTERVAL '90 days'
-    ) AS repeat_customers_90d,
-    ROUND(
-        COUNT(*) FILTER (
-            WHERE second_purchase_date > first_purchase_date
-                AND second_purchase_date <= first_purchase_date + INTERVAL '90 days'
-        ) * 100.0 / NULLIF(COUNT(*), 0),
-        2
-    ) AS repeat_rate_90d_pct
-FROM FirstAndSecondOrders
-WHERE first_purchase_date <= (
-        SELECT MAX(order_purchase_timestamp)
-        FROM orders
-        WHERE order_status = 'delivered'
-    ) - INTERVAL '90 days'
-GROUP BY EXTRACT(
-        YEAR
-        FROM first_purchase_date
-    )
-ORDER BY cohort_year;
 -- Analyze time between first and second delivered purchases
 WITH CustomerOrders AS (
     SELECT c.customer_unique_id,
@@ -703,54 +651,6 @@ SELECT cm.customer_unique_id,
     ROUND(cm.monetary_value, 2) AS monetary_value
 FROM CustomerMetrics cm
     CROSS JOIN AnalysisDate ad
-ORDER BY monetary_value DESC NULLS LAST
-LIMIT 10;
--- Assign RFM scores to customers
-WITH AnalysisDate AS (
-    SELECT MAX(order_purchase_timestamp)::DATE + 1 AS snapshot_date
-    FROM orders
-    WHERE order_status = 'delivered'
-),
-CustomerMetrics AS (
-    SELECT c.customer_unique_id,
-        MAX(o.order_purchase_timestamp)::DATE AS last_purchase_date,
-        COUNT(DISTINCT o.order_id) AS frequency,
-        SUM(o.total_payment) AS monetary_value
-    FROM orders o
-        JOIN customers c ON o.customer_id = c.customer_id
-    WHERE o.order_status = 'delivered'
-    GROUP BY c.customer_unique_id
-),
-RFM AS (
-    SELECT cm.customer_unique_id,
-        ad.snapshot_date - cm.last_purchase_date AS recency_days,
-        cm.frequency,
-        cm.monetary_value
-    FROM CustomerMetrics cm
-        CROSS JOIN AnalysisDate ad
-),
-RFMScores AS (
-    SELECT customer_unique_id,
-        recency_days,
-        frequency,
-        monetary_value,
-        NTILE(5) OVER (
-            ORDER BY recency_days DESC
-        ) AS r_score,
-        CASE
-            WHEN frequency >= 5 THEN 5
-            WHEN frequency = 4 THEN 4
-            WHEN frequency = 3 THEN 3
-            WHEN frequency = 2 THEN 2
-            ELSE 1
-        END AS f_score,
-        NTILE(5) OVER (
-            ORDER BY monetary_value ASC NULLS FIRST
-        ) AS m_score
-    FROM RFM
-)
-SELECT *
-FROM RFMScores
 ORDER BY monetary_value DESC NULLS LAST
 LIMIT 10;
 -- Assign RFM scores to customers
