@@ -388,30 +388,33 @@ GitHub and must be prepared locally.
 
 ## Project Structure
 
-```text
 Ecommerce-Retention-Delivery-Analysis/
 ├── Python/
-│   ├── 01_data_profiling.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   ├── 03_exploratory_analysis.ipynb
-│   └── 04_statistical_data_analysis.ipynb
+│ ├── 01_data_profiling.ipynb
+│ ├── 02_data_cleaning.ipynb
+│ ├── 03_exploratory_data_analysis.ipynb
+│ └── 04_statistical_analysis.ipynb
 ├── SQL/
-│   └── [Database scripts and business analysis queries]
+│ ├── 01_create_tables.sql
+│ ├── 02_add_constraints.sql
+│ ├── 03_data_validation.sql
+│ ├── 04_business_analysis.sql
+│ └── README.md
 ├── Insights/
-│   ├── python_analysis_insights.md
-│   └── sql_business_insights.md
+│ ├── python_analysis_insights.md
+│ └── sql_business_insights.md
 ├── PowerBI/
-│   ├── Olist_Ecommerce_Analysis.pbix
-│   └── Screenshots/
-│       ├── executive-overview.png
-│       ├── customer-retention.png
-│       └── delivery-performance.png
+│ ├── Olist_Ecommerce_Analysis.pbix
+│ └── Screenshots/
+│ ├── executive-overview.png
+│ ├── customer-retention.png
+│ └── delivery-performance.png
 ├── Presentation/
-│   ├── Olist_Executive_Insights.pptx
-│   └── Olist_Executive_Insights.pdf
+│ ├── Olist_Executive_Insights.pptx
+│ └── Olist_Executive_Insights.pdf
+├── requirements.txt
 ├── README.md
 └── .gitignore
-```
 
 _Raw and cleaned datasets are stored locally and excluded from GitHub._
 
