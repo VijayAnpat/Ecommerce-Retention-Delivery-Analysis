@@ -58,17 +58,17 @@ _Counts refer to the original source CSV files before cleaning and aggregation._
 
 Profiled the nine datasets to identify missing values, duplicates, inconsistent data types, incomplete transactions, and relationship integrity issues.
 
-**Data preparation included:**
+**Data Preparation:**
 
-- Converting timestamps into appropriate datetime formats.
-- Standardizing product categories and resolving translation gaps.
-- Handling missing and invalid product measurements.
-- Removing exact duplicate geolocation records.
-- Creating geographical lookup data using median coordinates.
-- Engineering delivery-duration and late-delivery indicators.
-- Creating order-level payment, product, and freight summaries.
-- Aggregating reviews at the order level.
-- Validating customer, order, product, and seller relationships.
+- Converted timestamps into appropriate datetime formats.
+- Standardized product categories and resolved translation gaps.
+- Handled missing and invalid product measurements.
+- Removed exact duplicate geolocation records.
+- Created geographical lookup data using median coordinates.
+- Engineered delivery-duration and late-delivery indicators.
+- Created order-level payment, product, and freight summaries.
+- Aggregated reviews at the order level.
+- Validated customer, order, product, and seller relationships.
 
 **Data Quality Checks:**
 
@@ -99,7 +99,7 @@ Used Pandas and NumPy for analytical calculations, with Matplotlib and Seaborn f
 
 Built a relational PostgreSQL database using the cleaned datasets.
 
-**SQL analysis covered:**
+**SQL Analysis Covered:**
 
 - Revenue, order volume, and average order value.
 - Monthly and year-over-year revenue trends.
@@ -109,7 +109,7 @@ Built a relational PostgreSQL database using the cleaned datasets.
 - Recency, Frequency, Monetary (RFM) segmentation.
 - Delivery reliability and geographical delivery challenges.
 
-**SQL techniques:** Joins, CTEs, aggregations, conditional logic, subqueries, and window functions.
+**SQL Techniques:** Joins, CTEs, aggregations, conditional logic, subqueries, and window functions.
 
 Detailed findings are documented in [SQL Business Insights](Insights/sql_business_insights.md).
 
@@ -117,7 +117,7 @@ Detailed findings are documented in [SQL Business Insights](Insights/sql_busines
 
 Investigated whether delivery delays are associated with lower customer review scores.
 
-**Statistical methods included:**
+**Statistical Methods:**
 
 - Independent-samples hypothesis testing.
 - Confidence interval estimation.
@@ -145,7 +145,7 @@ Detailed findings are documented in [Python Analysis Insights](Insights/python_a
 
 ## Power BI Dashboards
 
-Developed a three-page interactive Power BI report to communicate the findings from Python and PostgreSQL.
+Developed a three-page interactive Power BI report to communicate findings from Python and PostgreSQL.
 
 **[View Power BI Report File](PowerBI/Olist_Ecommerce_Analysis.pbix)**
 
@@ -278,12 +278,12 @@ Monitor high-value one-time and at-risk high-value segments to identify customer
 
 Evaluate interventions using:
 
-- On-time delivery rate
-- Average review scores and 1-star review share
-- Repeat customer rate and cohort retention
-- Revenue uplift and operational costs
+- On-time delivery rate.
+- Average review scores and 1-star review share.
+- Repeat customer rate and cohort retention.
+- Revenue uplift and operational costs.
 
-**Business implication:** Delivery reliability and customer retention represent important opportunities for operational improvement. Recommended interventions should be validated through controlled pilots before estimating financial returns.
+**Business Implication:** Delivery reliability and customer retention represent important opportunities for operational improvement. Recommended interventions should be validated through controlled pilots before estimating financial returns.
 
 ## Executive Presentation
 
@@ -334,7 +334,7 @@ pip install -r requirements.txt
 
 Download the Olist Brazilian E-Commerce Public Dataset:
 
-https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+[Download Dataset from Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 Create the required data directories:
 
@@ -360,22 +360,21 @@ Execute the notebooks in the following order:
 3. `03_exploratory_data_analysis.ipynb`
 4. `04_statistical_analysis.ipynb`
 
-The cleaning notebook prepares datasets for subsequent
-analysis and database loading.
+The cleaning notebook prepares datasets for subsequent analysis and database loading.
 
 ### 5. Set Up PostgreSQL
 
 Create a PostgreSQL database named `olist_ecommerce`.
 
-Run the SQL scripts in the appropriate order:
+Run the SQL workflow in the following order:
 
-1. Create the database tables.
+1. Execute `SQL/01_create_tables.sql` to create the database tables.
 2. Import the cleaned CSV datasets.
-3. Apply relationship constraints.
-4. Run data validation queries.
-5. Execute the business analysis queries.
+3. Execute `SQL/02_add_constraints.sql` to apply relationship constraints.
+4. Execute `SQL/03_data_validation.sql` to validate the data.
+5. Execute `SQL/04_business_analysis.sql` to perform business analysis.
 
-Refer to `SQL/README.md` for database setup details.
+Refer to `SQL/README.md` for additional database setup details.
 
 ### 6. Explore the Results
 
@@ -383,38 +382,45 @@ Refer to `SQL/README.md` for database setup details.
 - **Business Insights:** Review the `Insights/` directory.
 - **Executive Presentation:** Review the `Presentation/` directory.
 
-**Note:** Raw and cleaned datasets are excluded from
-GitHub and must be prepared locally.
+**Note:** Raw and cleaned datasets are excluded from GitHub and must be prepared locally.
 
 ## Project Structure
 
+```text
 Ecommerce-Retention-Delivery-Analysis/
+│
 ├── Python/
-│ ├── 01_data_profiling.ipynb
-│ ├── 02_data_cleaning.ipynb
-│ ├── 03_exploratory_data_analysis.ipynb
-│ └── 04_statistical_analysis.ipynb
+│   ├── 01_data_profiling.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_exploratory_data_analysis.ipynb
+│   └── 04_statistical_analysis.ipynb
+│
 ├── SQL/
-│ ├── 01_create_tables.sql
-│ ├── 02_add_constraints.sql
-│ ├── 03_data_validation.sql
-│ ├── 04_business_analysis.sql
-│ └── README.md
+│   ├── 01_create_tables.sql
+│   ├── 02_add_constraints.sql
+│   ├── 03_data_validation.sql
+│   ├── 04_business_analysis.sql
+│   └── README.md
+│
 ├── Insights/
-│ ├── python_analysis_insights.md
-│ └── sql_business_insights.md
+│   ├── python_analysis_insights.md
+│   └── sql_business_insights.md
+│
 ├── PowerBI/
-│ ├── Olist_Ecommerce_Analysis.pbix
-│ └── Screenshots/
-│ ├── executive-overview.png
-│ ├── customer-retention.png
-│ └── delivery-performance.png
+│   ├── Olist_Ecommerce_Analysis.pbix
+│   └── Screenshots/
+│       ├── executive-overview.png
+│       ├── customer-retention.png
+│       └── delivery-performance.png
+│
 ├── Presentation/
-│ ├── Olist_Executive_Insights.pptx
-│ └── Olist_Executive_Insights.pdf
+│   ├── Olist_Executive_Insights.pptx
+│   └── Olist_Executive_Insights.pdf
+│
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+```
 
 _Raw and cleaned datasets are stored locally and excluded from GitHub._
 
