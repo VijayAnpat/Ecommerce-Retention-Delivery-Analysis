@@ -4,16 +4,16 @@
 
 ## Project Overview
 
-An end-to-end e-commerce analytics project using the **Olist Brazilian E-Commerce Public Dataset**, focused on evaluating business performance, customer retention, delivery efficiency, and customer satisfaction.
+An end-to-end e-commerce analytics project using the **Olist Brazilian E-Commerce Public Dataset**, focused on analyzing revenue performance, customer retention, delivery efficiency, and customer satisfaction.
 
-The project combines Python-based data preparation, exploratory analysis, statistical hypothesis testing, PostgreSQL business analysis, and interactive Power BI dashboards to transform transactional data into actionable business insights.
+The project combines Python-based data preparation, exploratory data analysis, statistical hypothesis testing, PostgreSQL business analysis, and interactive Power BI dashboards to transform transactional data into actionable business insights.
 
-**Key objectives:**
+**Key Objectives:**
 
 - Analyze revenue trends, order volume, and product performance.
-- Evaluate customer retention, purchasing frequency, and RFM segments.
-- Identify delivery performance issues and their relationship with customer satisfaction.
-- Develop evidence-based recommendations to improve operational efficiency and customer experience.
+- Evaluate customer retention, purchasing frequency, and RFM segmentation.
+- Investigate delivery performance and its relationship with customer satisfaction.
+- Identify business opportunities and recommend data-driven improvements.
 
 ## Tools & Technologies
 
@@ -24,7 +24,7 @@ The project combines Python-based data preparation, exploratory analysis, statis
 | Power BI         | Data modeling, DAX, interactive business dashboards             |
 | Jupyter Notebook | Data profiling, cleaning, EDA, statistical analysis             |
 | Git & GitHub     | Version control and project documentation                       |
-| PowerPoint / PDF | Executive presentation (planned)                                |
+| PowerPoint / PDF | Executive presentation and business recommendations             |
 
 ## Dataset
 
@@ -32,7 +32,7 @@ The project combines Python-based data preparation, exploratory analysis, statis
 
 [Dataset Source — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-The dataset includes approximately 100,000 e-commerce orders and nine related source tables covering customers, orders, products, payments, sellers, reviews, and geographical information.
+The dataset contains approximately 100,000 e-commerce orders across nine related tables covering customers, orders, products, payments, sellers, reviews, and geographical information.
 
 ### Dataset Tables
 
@@ -42,23 +42,23 @@ The dataset includes approximately 100,000 e-commerce orders and nine related so
 | Geolocation                   | 1,000,163 |
 | Order Items                   |   112,650 |
 | Order Payments                |   103,886 |
-| Order Reviews                 |    99,224 |
+| Order Reviews                 |   104,719 |
 | Orders                        |    99,441 |
 | Products                      |    32,951 |
 | Sellers                       |     3,095 |
 | Product Category Translations |        71 |
 
-_Record counts are carried forward from the existing project documentation; the review count should be checked against the intended raw or cleaned table._
+_Counts refer to the original source CSV files before cleaning and aggregation._
 
 ## Project Workflow
 
-**1. Data Profiling → 2. Data Cleaning → 3. Python EDA → 4. PostgreSQL Analysis → 5. Statistical Testing → 6. Power BI Dashboards → 7. Business Recommendations**
+**Data Profiling → Data Cleaning → Python EDA → PostgreSQL Analysis → Statistical Testing → Power BI Dashboards → Business Recommendations → Executive Presentation**
 
 ### 1. Data Profiling & Cleaning
 
 Profiled the nine datasets to identify missing values, duplicates, inconsistent data types, incomplete transactions, and relationship integrity issues.
 
-Data preparation included:
+**Data preparation included:**
 
 - Converting timestamps into appropriate datetime formats.
 - Standardizing product categories and resolving translation gaps.
@@ -70,7 +70,7 @@ Data preparation included:
 - Aggregating reviews at the order level.
 - Validating customer, order, product, and seller relationships.
 
-**Data quality checks:**
+**Data Quality Checks:**
 
 - Preserved all 99,441 orders.
 - Verified unique order identifiers.
@@ -99,7 +99,7 @@ Used Pandas and NumPy for analytical calculations, with Matplotlib and Seaborn f
 
 Built a relational PostgreSQL database using the cleaned datasets.
 
-SQL analysis covered:
+**SQL analysis covered:**
 
 - Revenue, order volume, and average order value.
 - Monthly and year-over-year revenue trends.
@@ -109,7 +109,7 @@ SQL analysis covered:
 - Recency, Frequency, Monetary (RFM) segmentation.
 - Delivery reliability and geographical delivery challenges.
 
-SQL techniques included joins, CTEs, aggregations, conditional logic, and window functions.
+**SQL techniques:** Joins, CTEs, aggregations, conditional logic, subqueries, and window functions.
 
 Detailed findings are documented in [SQL Business Insights](Insights/sql_business_insights.md).
 
@@ -117,7 +117,7 @@ Detailed findings are documented in [SQL Business Insights](Insights/sql_busines
 
 Investigated whether delivery delays are associated with lower customer review scores.
 
-Methods included:
+**Statistical methods included:**
 
 - Independent-samples hypothesis testing.
 - Confidence interval estimation.
@@ -125,19 +125,19 @@ Methods included:
 - Mann–Whitney U testing.
 - Spearman rank correlation.
 
-**Key statistical findings:**
+**Key Statistical Findings:**
 
-| Metric                                                |              Result |
-| ----------------------------------------------------- | ------------------: |
-| Reviewed delivered orders analyzed                    |              95,824 |
-| On-time deliveries analyzed                           |              89,443 |
-| Late deliveries analyzed                              |               6,381 |
-| Average on-time review score                          |            4.29 / 5 |
-| Average late review score                             |            2.27 / 5 |
-| Difference in average scores                          |         2.02 points |
-| Statistical significance                              |        p &lt; 0.001 |
-| Cohen's d                                             | Approximately −1.71 |
-| Spearman correlation (delay severity vs review score) | Approximately −0.40 |
+| Metric                                                 |              Result |
+| ------------------------------------------------------ | ------------------: |
+| Reviewed delivered orders analyzed                     |              95,824 |
+| On-time deliveries analyzed                            |              89,443 |
+| Late deliveries analyzed                               |               6,381 |
+| Average on-time review score                           |            4.29 / 5 |
+| Average late review score                              |            2.27 / 5 |
+| Difference in average scores                           |         2.02 points |
+| Statistical significance                               |        p &lt; 0.001 |
+| Cohen's d                                              | Approximately −1.71 |
+| Spearman correlation (delay severity vs. review score) | Approximately −0.40 |
 
 **Interpretation:** Late deliveries are strongly associated with lower customer satisfaction. The results are statistically significant, but observational analysis does not establish causation.
 
@@ -147,21 +147,21 @@ Detailed findings are documented in [Python Analysis Insights](Insights/python_a
 
 Developed a three-page interactive Power BI report to communicate the findings from Python and PostgreSQL.
 
-**[Power BI Report File](PowerBI/Olist_Ecommerce_Analysis.pbix)**
+**[View Power BI Report File](PowerBI/Olist_Ecommerce_Analysis.pbix)**
 
 ### Dashboard 1: Executive Overview
 
 ![Executive Overview](PowerBI/Screenshots/executive-overview.png)
 
-**Key performance indicators:**
+**Key Performance Indicators:**
 
-| KPI                                               |   Result |
-| ------------------------------------------------- | -------: |
-| Total Revenue                                     | R$15.42M |
-| Delivered Orders                                  |   96,478 |
-| Average Order Value                               | R$159.85 |
-| Unique Customers                                  |   93,358 |
-| YoY Revenue Growth (Jan–Aug 2018 vs Jan–Aug 2017) |  143.33% |
+| KPI                                                |   Result |
+| -------------------------------------------------- | -------: |
+| Total Revenue                                      | R$15.42M |
+| Delivered Orders                                   |   96,478 |
+| Average Order Value                                | R$159.85 |
+| Unique Customers                                   |   93,358 |
+| YoY Revenue Growth (Jan–Aug 2018 vs. Jan–Aug 2017) |  143.33% |
 
 **Visualizations:**
 
@@ -174,7 +174,7 @@ Developed a three-page interactive Power BI report to communicate the findings f
 
 ![Customer Retention Dashboard](PowerBI/Screenshots/customer-retention.png)
 
-**Key performance indicators:**
+**Key Performance Indicators:**
 
 | KPI                         | Result |
 | --------------------------- | -----: |
@@ -191,13 +191,13 @@ Developed a three-page interactive Power BI report to communicate the findings f
 - Monthly Customer Cohort Retention
 - Revenue by RFM Customer Segment
 
-The RFM visualization uses customer-level segmentation exported from the original PostgreSQL analysis to preserve consistency with the SQL classification rules.
+The RFM visualization uses customer-level segmentation exported from the PostgreSQL analysis to preserve consistency with the original SQL classification rules.
 
 ### Dashboard 3: Delivery Performance & Customer Satisfaction
 
 ![Delivery Performance Dashboard](PowerBI/Screenshots/delivery-performance.png)
 
-**Key performance indicators:**
+**Key Performance Indicators:**
 
 | KPI                                 |      Result |
 | ----------------------------------- | ----------: |
@@ -205,7 +205,7 @@ The RFM visualization uses customer-level segmentation exported from the origina
 | Late Deliveries                     |       6,534 |
 | Average Delay Among Late Deliveries |  10.62 days |
 | Average Review Score                |    4.16 / 5 |
-| On-Time vs Late Review Score Gap    | 2.02 points |
+| On-Time vs. Late Review Score Gap   | 2.02 points |
 
 **Visualizations:**
 
@@ -223,7 +223,7 @@ The Power BI analysis shows:
 
 The proportion of 1-star reviews was approximately **8.1 times higher for late deliveries** than for on-time deliveries.
 
-Average review scores also declined across progressively longer delay groups:
+Average review scores also declined across longer delay groups:
 
 | Delivery Delay | Average Review Score |
 | -------------- | -------------------: |
@@ -238,47 +238,73 @@ These results reinforce the association between delayed deliveries and negative 
 
 ### Revenue & Business Performance
 
-- Delivered-order revenue totaled approximately R$15.42M.
-- Revenue growth for January–August 2018 was 143.33% compared with the same period in 2017.
+- Delivered-order revenue totaled approximately **R$15.42M**.
+- Revenue growth for January–August 2018 was **143.33%** compared with the same period in 2017.
 - Product-category performance was uneven, with leading categories contributing substantially to revenue.
 
 ### Customer Retention
 
-- Only 3.00% of delivered-order customers purchased more than once.
-- The average purchase frequency was 1.03 orders per customer.
+- Only **3.00%** of delivered-order customers purchased more than once.
+- Average purchase frequency was **1.03 orders per customer**.
 - Cohort analysis showed limited repeat purchasing in subsequent months.
 - SQL-based RFM segmentation identified valuable customer groups, including high-value one-time buyers and at-risk high-value customers.
 
-### Delivery & Satisfaction
+### Delivery & Customer Satisfaction
 
-- Approximately 93.23% of delivered orders arrived on time.
-- Late deliveries averaged 10.62 days beyond the estimated delivery date.
-- Late deliveries had substantially lower average review scores.
-- The increased share of 1-star reviews among late deliveries highlights an important customer-experience risk.
+- Approximately **93.23%** of eligible delivered orders arrived on time.
+- Late deliveries averaged **10.62 days** beyond the estimated delivery date.
+- Average review scores were significantly lower for late deliveries.
+- The share of 1-star reviews was approximately **8.1 times higher** among late deliveries.
 
 ## Business Recommendations
 
-**1. Improve delivery reliability**
+### 1. Improve Delivery Reliability
 
 Prioritize monitoring deliveries with elevated delay risk. Investigate seller, location, and logistics patterns associated with missed estimated delivery dates.
 
-**2. Reduce severe delivery delays**
+### 2. Reduce Severe Delivery Delays
 
 Establish escalation workflows for shipments approaching their promised delivery dates, with additional attention to longer delays.
 
-**3. Strengthen customer retention**
+### 3. Strengthen Customer Retention
 
-Use customer purchasing frequency, cohort retention, and RFM segmentation to identify opportunities for relevant re-engagement and repeat-purchase campaigns.
+Use customer purchasing frequency, cohort retention, and RFM segmentation to identify opportunities for targeted re-engagement and repeat-purchase campaigns.
 
-**4. Prioritize high-value customer experience**
+### 4. Prioritize High-Value Customer Experience
 
 Monitor high-value one-time and at-risk high-value segments to identify customers who may benefit from targeted retention initiatives.
 
-**5. Track measurable business outcomes**
+### 5. Measure Business Outcomes
 
-Evaluate interventions using on-time delivery rate, review scores, repeat purchase rate, customer retention, and financial impact estimates.
+Evaluate interventions using:
 
-These are analytical recommendations; their effectiveness and financial return would need to be tested before implementation.
+- On-time delivery rate
+- Average review scores and 1-star review share
+- Repeat customer rate and cohort retention
+- Revenue uplift and operational costs
+
+**Business implication:** Delivery reliability and customer retention represent important opportunities for operational improvement. Recommended interventions should be validated through controlled pilots before estimating financial returns.
+
+## Executive Presentation
+
+Created a 10-slide executive presentation summarizing the project's business performance, customer retention challenges, delivery findings, statistical evidence, and recommended management actions.
+
+**Presentation Files:**
+
+- **[View Executive Presentation (PDF)](Presentation/Olist_Executive_Insights.pdf)**
+- **[Download Executive Presentation (PowerPoint)](Presentation/Olist_Executive_Insights.pptx)**
+
+**Topics Covered:**
+
+1. Executive Summary
+2. Revenue and Business Performance
+3. Customer Retention
+4. RFM Customer Segmentation
+5. Delivery Reliability
+6. Customer Satisfaction and Statistical Evidence
+7. Delivery Delay Severity
+8. Business Recommendations
+9. Management Decisions and Next Steps
 
 ## Project Structure
 
@@ -301,34 +327,18 @@ Ecommerce-Retention-Delivery-Analysis/
 │       ├── customer-retention.png
 │       └── delivery-performance.png
 ├── Presentation/
-│   └── [Executive presentation — planned]
+│   ├── Olist_Executive_Insights.pptx
+│   └── Olist_Executive_Insights.pdf
 ├── README.md
 └── .gitignore
 ```
 
-_Raw and cleaned datasets are stored locally and excluded from GitHub. Folder contents should be checked against the local project before final publishing._
-
-## Project Status
-
-**Current Phase: Executive Presentation & Final Portfolio Documentation**
-
-- [x] Project setup and dataset acquisition
-- [x] Python data profiling
-- [x] Python data cleaning and validation
-- [x] Export cleaned datasets
-- [x] Python exploratory data analysis
-- [x] PostgreSQL database setup and data modeling
-- [x] Advanced SQL business analysis
-- [x] Customer retention, cohort and RFM analysis
-- [x] Python statistical hypothesis testing
-- [x] Power BI dashboard development
-- [x] Power BI validation and GitHub upload
-- [x] Python and SQL business insights documentation
-- [ ] Executive presentation
-- [ ] Final project documentation and portfolio review
+_Raw and cleaned datasets are stored locally and excluded from GitHub._
 
 ## Data Source
 
-Olist Brazilian E-Commerce Public Dataset, available on [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+**Olist Brazilian E-Commerce Public Dataset**
+
+[View Dataset on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 This project is intended for educational, analytical, and portfolio demonstration purposes.
